@@ -4,6 +4,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { siteConfig } from "./src/config/site.ts";
+import { authors } from "./src/config/authors.ts";
 
 export default defineConfig({
   site: siteConfig.siteUrl,
@@ -11,7 +12,9 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.endsWith(".json") && !page.endsWith(".xml") && !page.endsWith(".txt"),
+      filter: (page) =>
+        (authors.length > 0 || !page.endsWith("/authors/")) &&
+        !page.endsWith(".json") && !page.endsWith(".xml") && !page.endsWith(".txt"),
     }),
   ],
   markdown: {
