@@ -1,0 +1,89 @@
+# Decap CMS config for the GDG CTF write-ups site.
+# Open /admin/ on the deployed site. Every save becomes a commit/PR in GitHub.
+
+backend:
+  name: github
+  repo: dragongirl22/gdg        # TODO: "owner/repo" that holds THIS Astro project
+  branch: main
+  # GitHub login needs a small OAuth proxy (Render static sites have none).
+  # Deploy one (see DECAP-SETUP.md), then uncomment and fill in:
+  # base_url: https://YOUR-OAUTH-PROXY.example.workers.dev
+  # auth_endpoint: auth
+
+# Lets you run `npx decap-server` locally and edit without GitHub login.
+local_backend: true
+
+# Draft -> In review -> Ready. "Ready" publishes (merges the PR to main).
+# Gives the CTF team an approval step before a solution goes public.
+publish_mode: editorial_workflow
+
+site_url: https://CHANGE-ME.onrender.com   # TODO: this CTF site's deployed URL
+display_url: https://CHANGE-ME.onrender.com
+
+collections:
+  - name: writeups
+    label: CTF Write-ups
+    label_singular: Write-up
+    folder: src/content/blog
+    extension: mdx
+    format: frontmatter
+    path: "{{slug}}/index"      # src/content/blog/<slug>/index.mdx
+    media_folder: ""            # images sit next to the post (cover.png)
+    public_folder: ""
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{category}} · {{difficulty}}"
+    sortable_fields: ["date", "title"]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Published, field: draft, pattern: false }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Short summary, name: excerpt, widget: text, hint: "One or two sentences shown on cards." }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - label: Author
+        name: author
+        widget: select
+        options:
+          - { label: Elena March, value: elena-march }
+          - { label: Samuel Okafor, value: samuel-okafor }
+          - { label: Mira Iwasaki, value: mira-iwasaki }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - { label: Web Exploitation, value: web-exploitation }
+          - { label: Digital Forensics, value: digital-forensics }
+          - { label: Cryptography, value: cryptography }
+          - { label: Reverse Engineering, value: reverse-engineering }
+          - { label: Network Security, value: network-security }
+          - { label: Miscellaneous, value: miscellaneous }
+      - label: Tags
+        name: tags
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: CTF, value: ctf }
+          - { label: Beginner, value: beginner }
+          - { label: Linux, value: linux }
+          - { label: Wireshark, value: wireshark }
+          - { label: Steganography, value: steganography }
+          - { label: OSINT, value: osint }
+          - { label: Reverse Engineering, value: reverse-engineering }
+          - { label: Pwn, value: pwn }
+          - { label: Forensics, value: forensics }
+          - { label: Malware Analysis, value: malware-analysis }
+          - { label: Tools, value: tools }
+      - { label: Event, name: event, widget: string, required: false, hint: "e.g. GDG CTF 2026" }
+      - { label: Challenge name, name: challenge, widget: string, required: false }
+      - { label: Difficulty, name: difficulty, widget: select, options: [Easy, Medium, Hard], required: false }
+      - { label: Points, name: points, widget: number, value_type: int, min: 0, required: false }
+      - { label: Platform, name: platform, widget: string, required: false }
+      - { label: Tools used, name: tools, widget: list, required: false, default: [] }
+      - { label: Flag, name: flag, widget: string, required: false, hint: "Shown on the page. Only publish after the CTF ends." }
+      - { label: Cover image, name: thumbnail, widget: image }
+      - { label: Cover image description, name: thumbnailAlt, widget: string }
+      - { label: Featured on homepage, name: featured, widget: boolean, default: false }
+      - { label: Draft (hidden from site), name: draft, widget: boolean, default: true }
+      - { label: Write-up, name: body, widget: markdown }
