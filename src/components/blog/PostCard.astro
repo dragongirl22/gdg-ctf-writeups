@@ -83,12 +83,14 @@ const searchable = [
       {post.event && <span class="text-muted">{post.event}</span>}
     </div>
   )}
-  {author && (
-    <div class="mt-5 flex items-center gap-2.5 text-sm text-muted">
-      <Avatar author={author} size={24} />
-      <span class="text-ink">{author.name}</span>
-      <span aria-hidden="true">&middot;</span>
-      <span>{post.readingTime} min read</span>
-    </div>
-  )}
+  <div class="mt-5 flex items-center gap-2.5 text-sm text-muted">
+    {author && (
+      <>
+        <Avatar author={author} size={24} />
+        <span class="text-ink">{author.name}</span>
+        <span aria-hidden="true">&middot;</span>
+      </>
+    )}
+    <span>{post.readingTime} min read</span>
+  </div>
 </article>

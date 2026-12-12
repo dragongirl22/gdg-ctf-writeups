@@ -36,7 +36,12 @@ const blog = defineCollection({
       category: z.enum(slugs(categories)),
 
       tags: z.array(z.enum(slugs(tags))).default([]),
-      author: z.enum(slugs(authors)),
+      author: z
+        .string()
+        .optional()
+        .refine((value) => !value || authors.some((item) => item.slug === value), {
+          message: "Unknown author. Add them to src/config/authors.ts first.",
+        }),
       thumbnail: image(),
       thumbnailAlt: z.string(),
       imageCredit: z

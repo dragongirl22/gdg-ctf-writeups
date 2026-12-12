@@ -30,7 +30,7 @@ export const GET: APIRoute = async () => {
     url: postUrl(post),
     category: getCategory(post.category)?.name ?? post.category,
     tags: post.tags.map((slug) => getTag(slug)?.name ?? slug),
-    author: getAuthor(post.author)?.name ?? post.author,
+    author: getAuthor(post.author)?.name ?? "",
     date: isoDate(post.date),
     dateLabel: formatDate(post.date, "short"),
   }));

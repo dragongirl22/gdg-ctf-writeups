@@ -1,3 +1,5 @@
+import { authors } from "./authors";
+
 export interface NavLink {
   label: string;
   href: string;
@@ -41,13 +43,13 @@ export const siteConfig = {
 export const navigation: NavLink[] = [
   { label: "Write-ups", href: "/blog/" },
   { label: "Challenges", href: "/categories/" },
-  { label: "Contributors", href: "/authors/" },
+  ...(authors.length ? [{ label: "Contributors", href: "/authors/" }] : []),
   { label: "About GDG", href: "/about/" },
 ];
 
 export const footerLinks: NavLink[] = [
   { label: "Archive", href: "/blog/" },
-  { label: "Contributors", href: "/authors/" },
+  ...(authors.length ? [{ label: "Contributors", href: "/authors/" }] : []),
   { label: "Tags", href: "/tags/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },

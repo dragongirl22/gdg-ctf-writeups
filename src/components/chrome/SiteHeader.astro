@@ -14,12 +14,10 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 
 <header class="site-header" data-site-header>
   <div class="shell flex h-(--header-h) items-center gap-4">
-    <a href="/" class="gdg-lockup mr-auto" aria-label="GDG on Campus CTF Write-ups home">
-      <img src="/brand/gdg-mark.svg" alt="" class="gdg-mark" />
-      <span class="gdg-lockup-copy">
-        <span class="gdg-lockup-title">GDG <span>on Campus</span></span>
-        <span class="gdg-lockup-subtitle">CTF WRITE-UPS</span>
-      </span>
+    <a href="/" class="gdg-lockup mr-auto" aria-label="Google Developer Group · CTF Write-ups home">
+      <img src="/brand/gdg-logo-dark-theme.svg" alt="Google Developer Group, National Forensic Science University" class="gdg-logo hidden dark:block" />
+      <img src="/brand/gdg-logo-light-theme.svg" alt="" aria-hidden="true" class="gdg-logo dark:hidden" />
+      <span class="gdg-lockup-subtitle hidden xl:inline">CTF WRITE-UPS</span>
     </a>
 
     <nav class="hidden md:block" aria-label="Primary">
@@ -66,8 +64,10 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 <style>
   .site-header { position: sticky; top: 0; z-index: 50; transition: background-color 200ms ease, box-shadow 200ms ease; }
   .site-header[data-scrolled], .site-header[data-open] { background: color-mix(in oklab, var(--canvas) 88%, transparent); backdrop-filter: blur(18px); box-shadow: 0 1px 0 var(--line); }
-  .gdg-lockup { display: inline-flex; align-items: center; gap: .7rem; min-width: 0; }
-  .gdg-mark { width: 2.65rem; height: auto; flex: none; }
+  .gdg-lockup { display: inline-flex; align-items: center; gap: .9rem; min-width: 0; }
+  .gdg-logo { height: 1.75rem; width: auto; max-width: 62vw; flex: none; }
+  @media (min-width: 48rem) { .gdg-logo { height: 2.1rem; } }
+  .gdg-lockup-subtitle { padding-left: .9rem; border-left: 1px solid var(--line-strong, var(--line)); }
   .gdg-lockup-copy { display: grid; line-height: 1.12; }
   .gdg-lockup-title { font-size: 1rem; font-weight: 700; letter-spacing: -.035em; color: var(--ink); }
   .gdg-lockup-title span { font-weight: 450; color: var(--muted); }

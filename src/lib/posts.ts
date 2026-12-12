@@ -37,7 +37,8 @@ export const getPosts = async (): Promise<Post[]> => {
   return cache;
 };
 
-export const getAuthor = (slug: string) => authors.find((author) => author.slug === slug);
+export const getAuthor = (slug?: string) =>
+  slug ? authors.find((author) => author.slug === slug) : undefined;
 export const getCategory = (slug: string) => categories.find((item) => item.slug === slug);
 export const getTag = (slug: string) => tags.find((item) => item.slug === slug);
 
@@ -73,7 +74,8 @@ export const getAdjacentPosts = async (post: Post) => {
 
 export const countBy = (posts: Post[], key: "category" | "author") =>
   posts.reduce<Record<string, number>>((counts, post) => {
-    counts[post[key]] = (counts[post[key]] ?? 0) + 1;
+    const value = post[key];
+    if (value) counts[value] = (counts[value] ?? 0) + 1;
     return counts;
   }, {});
 

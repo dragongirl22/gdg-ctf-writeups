@@ -1,7 +1,4 @@
 import type { ImageMetadata } from "astro";
-import elenaMarch from "@/assets/authors/elena-march.jpg";
-import miraIwasaki from "@/assets/authors/mira-iwasaki.jpg";
-import samuelOkafor from "@/assets/authors/samuel-okafor.jpg";
 
 export interface Author {
   /** What a post's `author` field refers to, and the URL: `/authors/<slug>/`. */
@@ -12,50 +9,28 @@ export interface Author {
   bio: string;
   /** The standfirst on the author's page. */
   longBio: string;
-  avatar: ImageMetadata;
+  /** Optional. Without it, the author's initials are shown instead. */
+  avatar?: ImageMetadata;
   photoCredit?: { name: string; url: string };
 }
 
-export const authors = [
-  {
-    slug: "elena-march",
-    name: "Elena March",
-    role: "Editor",
-    bio: "Writer and editor covering design, craft, and slow technology.",
-    longBio:
-      "Elena March writes about the quiet edges of design and technology. Previously an editor at two small magazines, she now publishes essays and field notes from a desk overlooking the harbour.",
-    avatar: elenaMarch,
-    photoCredit: {
-      name: "Augusto Carneiro Junior / Pexels",
-      url: "https://www.pexels.com/photo/30479371/",
-    },
-  },
-  {
-    slug: "samuel-okafor",
-    name: "Samuel Okafor",
-    role: "Contributing writer",
-    bio: "Software engineer with a soft spot for typography and the open web.",
-    longBio:
-      "Samuel builds tools for writers and reads more than he ships. He believes the best interfaces are the ones you don't notice.",
-    avatar: samuelOkafor,
-    photoCredit: {
-      name: "Vincent Santamaria / Pexels",
-      url: "https://www.pexels.com/photo/37148308/",
-    },
-  },
-  {
-    slug: "mira-iwasaki",
-    name: "Mira Iwasaki",
-    role: "Contributing photographer",
-    bio: "Photographer and essayist based between Kyoto and Lisbon.",
-    longBio:
-      "Mira's work sits at the intersection of place, memory, and the everyday object. Her essays have appeared in a number of small but loved publications.",
-    avatar: miraIwasaki,
-    photoCredit: {
-      name: "Tran Nhu Tuan / Pexels",
-      url: "https://www.pexels.com/photo/29995646/",
-    },
-  },
-] as const satisfies readonly Author[];
-
-export type AuthorSlug = (typeof authors)[number]["slug"];
+/**
+ * Add your team here. While this list is empty, the site shows no author names,
+ * no author boxes and no Contributors page link.
+ *
+ * To add someone:
+ *   1. Add an entry below.
+ *   2. Add the same slug/name as an option in public/admin/config.yml (the Author field),
+ *      so editors can pick them in the CMS.
+ *   3. Optional photo: put it in src/assets/authors/ and import it at the top of this file.
+ *
+ * Example:
+ *   {
+ *     slug: "jane-doe",
+ *     name: "Jane Doe",
+ *     role: "Cybersecurity Team",
+ *     bio: "Writes about forensics and OSINT.",
+ *     longBio: "Jane Doe is a member of the GDG on Campus cybersecurity team.",
+ *   },
+ */
+export const authors: Author[] = [];
