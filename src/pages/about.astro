@@ -1,0 +1,129 @@
+---
+import Avatar from "@/components/blog/Avatar.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import { authors } from "@/config/authors";
+import { siteConfig } from "@/config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { authorUrl } from "@/lib/posts";
+import { withBreadcrumbs } from "@/lib/schema";
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "About" }];
+const principles = [
+  {
+    title: "Show the path, not just the flag",
+    text: "Each write-up walks through how the challenge was approached, the tools used, and why each step worked.",
+  },
+  {
+    title: "Beginner friendly",
+    text: "Commands and tools are spelled out, so someone new to CTFs can follow along and try it themselves.",
+  },
+  {
+    title: "Published after the event",
+    text: "Solutions go live once the CTF has ended, so everyone gets a fair chance at the challenges first.",
+  },
+];
+const categoriesCovered = [
+  "Web Exploitation",
+  "Digital Forensics",
+  "Cryptography",
+  "Reverse Engineering",
+  "Network Security",
+];
+---
+
+<BaseLayout
+  title="About GDG"
+  description="About GDG on Campus and its cybersecurity team, and why we publish CTF write-ups."
+  structuredData={withBreadcrumbs(
+    { "@type": "AboutPage", name: `About ${siteConfig.name}` },
+    crumbs,
+  )}
+>
+  <PageHeader title="Learning security by doing it." crumbs={crumbs} />
+
+  <div class="shell grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1fr_minmax(0,42rem)] lg:gap-20">
+    <div class="relative">
+      <div
+        class="relative grid aspect-[16/10] rounded-card place-items-center overflow-hidden border border-line bg-surface shadow-[var(--shadow-card)] lg:absolute lg:inset-0 lg:aspect-auto"
+        style="background-image: radial-gradient(circle at 20% 25%, rgb(66 133 244 / .22), transparent 48%), radial-gradient(circle at 80% 30%, rgb(52 168 83 / .2), transparent 46%), radial-gradient(circle at 70% 85%, rgb(251 188 4 / .18), transparent 46%), radial-gradient(circle at 25% 85%, rgb(234 67 53 / .18), transparent 46%);"
+      >
+        <img src="/brand/gdg-mark.svg" alt="Google Developer Groups logo" class="w-36 sm:w-44" />
+      </div>
+    </div>
+    <div class="prose-article">
+      <p>
+        Google Developer Groups on Campus is a community of students who love building with
+        technology. Our chapter at National Forensic Science University runs hands-on sessions,
+        study jams and hackathons, and everyone is welcome, from any branch or year.
+      </p>
+      <p>
+        This site is where our cybersecurity team publishes write-ups for the Capture the Flag
+        (CTF) challenges we run. A write-up explains how a challenge was solved, so that anyone can
+        learn the technique and try it on their own.
+      </p>
+      <h2 id="what-youll-find">What you'll find here</h2>
+      <p>
+        Step-by-step solutions sorted by category: {categoriesCovered.join(", ")}. Every write-up
+        lists the event, difficulty, points and tools used, then the solution and the key
+        takeaway.
+      </p>
+    </div>
+  </div>
+
+  <section class="shell mt-24" aria-labelledby="principles-title">
+    <h2 id="principles-title" class="serif text-section font-medium">
+      How we write
+    </h2>
+    <ol class="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
+      {principles.map((item, index) => (
+        <li>
+          <span class="font-mono text-sm text-muted">0{index + 1}</span>
+          <h3 class="serif mt-3 text-title font-medium">{item.title}</h3>
+          <p class="mt-3 leading-relaxed text-body">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {authors.length > 0 && (
+    <>
+    <div class="shell mt-20">
+      <hr class="border-line" />
+    </div>
+
+    <section class="shell mt-20" aria-labelledby="team-title">
+      <h2 id="team-title" class="serif text-section font-medium">
+        Who we are
+      </h2>
+      <ul class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {authors.map((author) => (
+          <li>
+            <a href={authorUrl(author.slug)} class="group flex items-center gap-4">
+              <Avatar author={author} size={64} />
+              <span>
+                <span class="serif block text-xl">
+                  <span class="card-title">{author.name}</span>
+                </span>
+                <span class="mt-0.5 block text-sm text-muted">{author.role}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    </>
+  )}
+  <section class="shell mt-24" aria-labelledby="join-title">
+    <div class="rounded-card border border-line bg-surface p-8 text-center sm:p-12">
+      <h2 id="join-title" class="serif text-section font-medium">Want to get involved?</h2>
+      <p class="mx-auto mt-4 max-w-xl leading-relaxed text-body">
+        Join the chapter to hear about upcoming CTFs, workshops and events, or visit our main site
+        to meet the team.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href={siteConfig.chapterUrl} class="btn btn-primary" rel="noopener noreferrer">Join the chapter</a>
+        <a href={siteConfig.mainSiteUrl} class="btn btn-quiet" rel="noopener noreferrer">Visit the main site</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

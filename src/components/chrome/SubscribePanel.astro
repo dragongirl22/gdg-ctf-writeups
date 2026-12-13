@@ -1,0 +1,22 @@
+---
+import { joinConfig } from "@/config/home";
+import { siteConfig } from "@/config/site";
+---
+
+<section id="join" class="shell mt-24 sm:mt-32" aria-labelledby="join-title">
+  <div class="relative isolate overflow-hidden rounded-panel border border-line bg-surface px-6 py-16 text-center sm:px-12 sm:py-24">
+    <h2 id="join-title" class="serif text-section font-medium">
+      {joinConfig.title}
+    </h2>
+    <p class="mx-auto mt-4 max-w-xl text-lead text-body">{joinConfig.lead}</p>
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+      <a href={siteConfig.chapterUrl} class="btn btn-primary" rel="noopener noreferrer">
+        {joinConfig.button}
+      </a>
+      <a href={siteConfig.mainSiteUrl} class="btn btn-quiet" rel="noopener noreferrer">
+        {joinConfig.secondary}
+      </a>
+    </div>
+    <p class="mt-6 text-sm text-muted">{joinConfig.note}</p>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "Team login" }];
+const steps = [
+  "Click \u201cOpen the editor\u201d below.",
+  "Choose \u201cLogin with GitHub\u201d and authorize the app.",
+  "Write your solution and save it. It stays a draft until it is moved to Ready.",
+];
+---
+
+<BaseLayout
+  title="Team login"
+  description="Sign-in for the GDG on Campus cybersecurity team to publish CTF write-ups."
+  noindex
+  subscribe={false}
+>
+  <PageHeader
+    title="Core team login."
+    lead="For GDG on Campus cybersecurity team members who write and publish CTF write-ups."
+    crumbs={crumbs}
+  />
+
+  <div class="shell">
+    <div class="mx-auto grid max-w-3xl gap-10 rounded-panel border border-line bg-surface p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-start">
+      <div>
+        <h2 class="serif text-2xl">How to sign in</h2>
+        <ol class="mt-5 space-y-4">
+          {steps.map((step, index) => (
+            <li class="flex gap-4 leading-relaxed text-body">
+              <span class="font-mono text-sm text-muted">0{index + 1}</span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-8 text-sm leading-relaxed text-muted">
+          Sign-in uses your GitHub account, and only people who have been added to the project can
+          save changes. If you can sign in but cannot save, ask your team lead to add your GitHub
+          username.
+        </p>
+      </div>
+      <div class="md:pt-12">
+        <a href="/admin/" class="btn btn-primary w-full md:w-auto">
+          <Icon name="social-github" class="size-4" />
+          Open the editor
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
