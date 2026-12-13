@@ -3,7 +3,7 @@ import Icon from "@/components/ui/Icon.astro";
 import { homeConfig } from "@/config/home";
 import { postUrl, type Post } from "@/lib/posts";
 
-interface Props { lead: Post; }
+interface Props { lead?: Post; }
 const { lead } = Astro.props;
 const { hero } = homeConfig;
 const parts = hero.title.split(/(\*[^*]+\*)/).filter(Boolean);
@@ -28,7 +28,7 @@ const colours = ["blue", "red", "yellow", "green"];
     </h1>
     <p class="rise mt-7 max-w-2xl text-lead text-body" style="--rise-order: 1">{hero.lead}</p>
     <div class="rise mt-10 flex flex-wrap items-center justify-center gap-3" style="--rise-order: 2">
-      <a href={postUrl(lead)} class="btn btn-primary group">
+      <a href={lead ? postUrl(lead) : "/blog/"} class="btn btn-primary group">
         {hero.primary.label}<Icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
       </a>
       <a href={hero.secondary.href} class="btn btn-quiet">{hero.secondary.label}</a>
