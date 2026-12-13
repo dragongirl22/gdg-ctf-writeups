@@ -58,5 +58,4 @@ export const footerLinks: NavLink[] = [
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
   { label: "Team login", href: "/login/" },
-  { label: "RSS feed", href: "/rss.xml" },
 ];
