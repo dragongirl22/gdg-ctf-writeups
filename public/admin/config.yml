@@ -15,17 +15,22 @@ local_backend: true
 # Gives the CTF team an approval step before a solution goes public.
 publish_mode: editorial_workflow
 
-site_url: https://gdg-ctf-writeups.onrender.com 
+site_url: https://gdg-ctf-writeups.onrender.com
 display_url: https://gdg-ctf-writeups.onrender.com
+
+# Decap requires a site-wide media folder. Write-up images still go next to
+# each post, because the collection below overrides it with "".
+media_folder: public/uploads
+public_folder: /uploads
 
 collections:
   - name: writeups
     label: CTF Write-ups
     label_singular: Write-up
     folder: src/content/blog
-    extension: mdx
+    extension: md     # .md, not .mdx: a flag{...} or "<" in .mdx breaks the build
     format: frontmatter
-    path: "{{slug}}/index"      # src/content/blog/<slug>/index.mdx
+    path: "{{slug}}/index"      # src/content/blog/<slug>/index.md
     media_folder: ""            # images sit next to the post (cover.png)
     public_folder: ""
     create: true
@@ -39,13 +44,14 @@ collections:
       - { label: Title, name: title, widget: string }
       - { label: Short summary, name: excerpt, widget: text, hint: "One or two sentences shown on cards." }
       - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-      - label: Author
-        name: author
-        widget: select
-        options:
-          - { label: Elena March, value: elena-march }
-          - { label: Samuel Okafor, value: samuel-okafor }
-          - { label: Mira Iwasaki, value: mira-iwasaki }
+      # Author: add people to src/config/authors.ts first (the build rejects unknown slugs),
+      # then uncomment this field and list the same slugs here.
+      # - label: Author
+      #   name: author
+      #   widget: select
+      #   required: false
+      #   options:
+      #     - { label: Jane Doe, value: jane-doe }
       - label: Category
         name: category
         widget: select
