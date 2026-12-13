@@ -48,6 +48,7 @@ export const navigation: NavLink[] = [
   { label: "Challenges", href: "/categories/" },
   ...(authors.length ? [{ label: "Contributors", href: "/authors/" }] : []),
   { label: "About GDG", href: "/about/" },
+  { label: "Team login", href: "/login/" },
 ];
 
 export const footerLinks: NavLink[] = [
