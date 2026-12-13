@@ -9,12 +9,12 @@ import { getLeadPost, getPosts } from "@/lib/posts";
 
 const posts = await getPosts();
 const lead = await getLeadPost();
-const rest = posts.filter((post) => post.slug !== lead.slug);
+const rest = lead ? posts.filter((post) => post.slug !== lead.slug) : posts;
 ---
 
 <BaseLayout>
   <Hero lead={lead} />
-  <LeadStory post={lead} />
+  {lead && <LeadStory post={lead} />}
   {rest.length > 0 && <LatestPosts posts={rest} />}
   <SectionTiles posts={posts} title={homeConfig.sections.title} lead={homeConfig.sections.lead} />
 </BaseLayout>
